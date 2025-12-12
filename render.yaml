@@ -1,17 +1,30 @@
 services:
   - type: web
     name: biblioteca-laravel
+    env: php
     plan: free
-    runtime: docker
-    repo: https://github.com/dannyadyel2-a11y/Biblioteca-laravel
-    branch: main
-    dockerfilePath: Dockerfile
+    buildCommand: |
+      composer install --optimize-autoloader --no-dev
+      php artisan key:generate
+      php artisan optimize
+    startCommand: |
+      php artisan serve --host 0.0.0.0 --port $PORT
     envVars:
       - key: APP_ENV
         value: production
-      - key: APP_KEY
-        generateValue: true
       - key: APP_DEBUG
         value: false
+      - key: APP_KEY
+        generateValue: true
       - key: DB_CONNECTION
-        value: mysql
+        value: pgsql
+      - key: DB_HOST
+        value: ${DB_HOST}
+      - key: DB_PORT
+        value: ${DB_PORT}
+      - key: DB_DATABASE
+        value: ${DB_DATABASE}
+      - key: DB_USERNAME
+        value: ${DB_USERNAME}
+      - key: DB_PASSWORD
+        value: ${DB_PASSWORD}

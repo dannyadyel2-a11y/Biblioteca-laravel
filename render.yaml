@@ -1,16 +1,11 @@
 services:
   - type: web
     name: biblioteca-laravel
-    runtime: native
     plan: free
-    buildCommand: |
-      apt-get update && apt-get install -y php php-cli php-fpm php-mbstring php-xml php-mysql php-curl php-zip php-bcmath composer unzip
-      composer install --optimize-autoloader --no-dev
-      php artisan key:generate
-      php artisan storage:link
-    startCommand: |
-      php artisan serve --host 0.0.0.0 --port $PORT
-
+    runtime: docker
+    repo: https://github.com/dannyadyel2-a11y/Biblioteca-laravel
+    branch: main
+    dockerfilePath: Dockerfile
     envVars:
       - key: APP_ENV
         value: production
@@ -20,4 +15,3 @@ services:
         value: false
       - key: DB_CONNECTION
         value: mysql
-      # Añade aquí tus otras variables de BD
